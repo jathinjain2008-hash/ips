@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Complaint status · Smart Classroom Power{% endblock %}
+{% block content %}
+<section class="result-page status-page">
+    <p class="eyebrow eyebrow-blue">COMPLAINT STATUS</p>
+    <h1>Report<br>progress.</h1>
+    <div class="status-result">
+        <div class="status-result-top"><span>REFERENCE</span><strong>{{ complaint.reference }}</strong></div>
+        <div class="status-pill status-{{ complaint.status|lower|replace(' ', '-') }}">{{ complaint.status }}</div>
+        <dl class="status-details">
+            <div><dt>Classroom</dt><dd>{{ complaint.classroom }}</dd></div>
+            <div><dt>Row</dt><dd>{{ complaint.row_number }}</dd></div>
+            <div><dt>Submitted</dt><dd>{{ complaint.created_at }}</dd></div>
+        </dl>
+    </div>
+    <a class="button button-outline" href="{{ url_for('home') }}#track">Check another report <span aria-hidden="true">→</span></a>
+</section>
+{% endblock %}

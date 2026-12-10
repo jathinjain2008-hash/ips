@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Admin sign in · Smart Classroom Power{% endblock %}
+{% block content %}
+<section class="login-page">
+    <div class="login-aside">
+        <p class="eyebrow"><span class="live-dot"></span> FACILITIES PORTAL</p>
+        <h1>Keep the<br>classroom<br><span>connected.</span></h1>
+        <p>Review incoming socket reports and keep students up to date on repairs.</p>
+        <span class="login-mark" aria-hidden="true">SC / ADMIN</span>
+    </div>
+    <form class="login-form" method="post" action="{{ url_for('admin_login') }}">
+        <p class="eyebrow eyebrow-blue">ADMINISTRATION</p>
+        <h2>Welcome back.</h2>
+        <p class="login-intro">Sign in to manage classroom reports.</p>
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button class="button button-primary" type="submit">Sign in <span aria-hidden="true">→</span></button>
+        <a class="text-link" href="{{ url_for('home') }}">← Back to homepage</a>
+    </form>
+</section>
+{% endblock %}

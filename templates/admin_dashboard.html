@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard · Smart Classroom Power{% endblock %}
+{% block content %}
+<section class="dashboard-page">
+    <div class="dashboard-header">
+        <div>
+            <p class="eyebrow eyebrow-blue">FACILITIES OVERVIEW</p>
+            <h1>Complaint dashboard</h1>
+            <p>Review socket issues and update students as work progresses.</p>
+        </div>
+        <form action="{{ url_for('admin_logout') }}" method="post">
+            <button class="button button-outline" type="submit">Sign out <span aria-hidden="true">↗</span></button>
+        </form>
+    </div>
+
+    <div class="stat-grid">
+        <article class="stat-card stat-total"><span>TOTAL COMPLAINTS</span><strong>{{ totals.total }}</strong><small>All reports received</small></article>
+        <article class="stat-card"><span>PENDING</span><strong>{{ totals.pending }}</strong><small>Awaiting review</small></article>
+        <article class="stat-card"><span>IN PROGRESS</span><strong>{{ totals.in_progress }}</strong><small>Being worked on</small></article>
+        <article class="stat-card"><span>RESOLVED</span><strong>{{ totals.resolved }}</strong><small>Repair completed</small></article>
+    </div>
+
+    <section class="table-section">
+        <div class="table-heading">
+            <div><h2>All complaints</h2><p>Classroom, seat location, and the latest status.</p></div>
+            <span class="table-count">{{ complaints|length }} REPORT{% if complaints|length != 1 %}S{% endif %}</span>
+        </div>
+        {% if complaints %}
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>STUDENT / REFERENCE</th><th>LOCATION</th><th>ISSUE</th><th>SUBMITTED</th><th>STATUS</th><th>UPDATE</th></tr></thead>
+                <tbody>
+                    {% for complaint in complaints %}
+                    <tr>
+                        <td><strong>{{ complaint.student_name }}</strong><small>{{ complaint.reference }}</small></td>
+                        <td><strong>{{ complaint.classroom }}</strong><small>{{ complaint.row_number }}</small></td>
+                        <td class="issue-cell">{{ complaint.description }}</td>
+                        <td class="date-cell">{{ complaint.created_at }}</td>
+                        <td><span class="status-pill status-{{ complaint.status|lower|replace(' ', '-') }}">{{ complaint.status }}</span></td>
+                        <td>
+                            <form class="status-form" action="{{ url_for('update_status', complaint_id=complaint.id) }}" method="post">
+                                <label class="visually-hidden" for="status-{{ complaint.id }}">Status for {{ complaint.reference }}</label>
+                                <select id="status-{{ complaint.id }}" name="status">
+                                    {% for status in statuses %}<option value="{{ status }}" {% if status == complaint.status %}selected{% endif %}>{{ status }}</option>{% endfor %}
+                                </select>
+                                <button type="submit" aria-label="Save status for {{ complaint.reference }}" title="Save status">Save</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state"><span aria-hidden="true">◎</span><h3>No reports yet</h3><p>New classroom socket complaints will appear here.</p></div>
+        {% endif %}
+    </section>
+</section>
+{% endblock %}

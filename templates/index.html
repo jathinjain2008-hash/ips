@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Smart Classroom Power Management System{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> CAMPUS FACILITIES · IPS</p>
+        <h1>Power that<br><span>keeps you</span><br>moving.</h1>
+        <p class="hero-text">A working socket should be part of every seat. Report a classroom power issue and help us get it fixed.</p>
+        <a class="button button-light" href="#report">Report a socket issue <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+        <div class="socket-illustration">
+            <div class="socket-top"><span></span><span></span></div>
+            <div class="socket-port"><i></i><i></i><b></b></div>
+            <div class="socket-led"></div>
+        </div>
+        <div class="hero-note note-top"><span class="note-icon">01</span><span>Notice a fault?<br><strong>Log it here</strong></span></div>
+        <div class="hero-note note-bottom"><span class="note-check">✓</span><span>Every report<br><strong>gets tracked</strong></span></div>
+        <span class="visual-label">CLASSROOM POWER / 01</span>
+    </div>
+</section>
+
+<section class="process-strip" aria-label="How reporting works">
+    <div><span class="process-number">01</span><span>Tell us where</span></div>
+    <span class="process-line" aria-hidden="true"></span>
+    <div><span class="process-number">02</span><span>Get a reference</span></div>
+    <span class="process-line" aria-hidden="true"></span>
+    <div><span class="process-number">03</span><span>Track the repair</span></div>
+</section>
+
+<section class="workspace-section" id="report">
+    <div class="section-heading">
+        <p class="eyebrow eyebrow-blue">TAKE ACTION</p>
+        <h2>Let's get it fixed.</h2>
+        <p>Share the exact seat location so the right socket is easy to find.</p>
+    </div>
+    <div class="form-layout">
+        <form class="form-panel" action="{{ url_for('report') }}" method="post">
+            <div class="form-topline"><span>NEW REPORT</span><span>ALL FIELDS REQUIRED</span></div>
+            <label for="student_name">Your name</label>
+            <input id="student_name" name="student_name" type="text" maxlength="80" placeholder="e.g. Aanya Sharma" required>
+            <div class="field-row">
+                <div>
+                    <label for="classroom">Classroom number</label>
+                    <input id="classroom" name="classroom" type="text" maxlength="40" placeholder="e.g. B-204" required>
+                </div>
+                <div>
+                    <label for="row_number">Row number</label>
+                    <input id="row_number" name="row_number" type="text" maxlength="20" placeholder="e.g. Row 3" required>
+                </div>
+            </div>
+            <label for="description">What is happening?</label>
+            <textarea id="description" name="description" rows="4" maxlength="1000" placeholder="Describe the socket issue, such as a loose fitting or no power." required></textarea>
+            <button class="button button-primary" type="submit">Submit complaint <span aria-hidden="true">→</span></button>
+        </form>
+
+        <aside class="track-panel" id="track">
+            <div class="track-icon" aria-hidden="true">↗</div>
+            <p class="eyebrow">ALREADY REPORTED?</p>
+            <h3>Check your<br>report status.</h3>
+            <p>Enter the reference number you received after submitting your complaint.</p>
+            <form action="{{ url_for('complaint_status') }}" method="post">
+                <label for="reference">Complaint reference</label>
+                <input id="reference" name="reference" type="text" maxlength="12" placeholder="e.g. 8A2F9C31D410" required>
+                <button class="button button-outline" type="submit">Find my report <span aria-hidden="true">→</span></button>
+            </form>
+            <span class="track-footnote"><span class="mini-lock" aria-hidden="true">●</span> Your reference is unique to your report.</span>
+        </aside>
+    </div>
+</section>
+{% endblock %}

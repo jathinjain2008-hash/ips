@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Report submitted · Smart Classroom Power{% endblock %}
+{% block content %}
+<section class="result-page">
+    <div class="result-icon" aria-hidden="true">✓</div>
+    <p class="eyebrow eyebrow-blue">REPORT RECEIVED</p>
+    <h1>Thanks for<br>speaking up.</h1>
+    <p class="result-copy">Your classroom socket issue has been added to the maintenance list. Save this reference to check its progress.</p>
+    <div class="reference-box">
+        <span>YOUR COMPLAINT REFERENCE</span>
+        <strong>{{ reference }}</strong>
+    </div>
+    <form class="inline-form" action="{{ url_for('complaint_status') }}" method="post">
+        <input type="hidden" name="reference" value="{{ reference }}">
+        <button class="button button-primary" type="submit">View current status <span aria-hidden="true">→</span></button>
+    </form>
+    <a class="text-link" href="{{ url_for('home') }}">Return to homepage</a>
+</section>
+{% endblock %}
