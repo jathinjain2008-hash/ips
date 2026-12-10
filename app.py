@@ -21,13 +21,18 @@ STATUSES = ("Pending", "In Progress", "Resolved")
 
 def create_app(test_config=None):
     app = Flask(__name__)
+    database_path = os.environ.get("DATABASE_PATH")
+    if database_path is None:
+        if os.environ.get("VERCEL") == "1":
+            database_path = "/tmp/classroom_power.db"
+        else:
+            database_path = os.path.join(app.instance_path, "complaints.db")
+
     app.config.from_mapping(
         SECRET_KEY=os.environ.get("SECRET_KEY", "dev-only-change-this-secret"),
         ADMIN_USERNAME=os.environ.get("ADMIN_USERNAME", "admin"),
         ADMIN_PASSWORD=os.environ.get("ADMIN_PASSWORD", "classroom123"),
-        DATABASE=os.environ.get(
-            "DATABASE_PATH", os.path.join(app.instance_path, "complaints.db")
-        ),
+        DATABASE=database_path,
     )
     if test_config:
         app.config.update(test_config)

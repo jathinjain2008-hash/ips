@@ -45,6 +45,12 @@ python app.py
 
 These values apply to the current terminal session. Change the demonstration credentials and secret before using the app beyond a local classroom demo. The built-in Flask development server is intended for local use, not public deployment.
 
+## Deploy to Vercel
+
+The repository includes a Vercel Python function entry point and route rewrite. Import the GitHub repository into Vercel and deploy it with the project root as the root directory. Configure `SECRET_KEY`, `ADMIN_USERNAME`, and `ADMIN_PASSWORD` as Vercel environment variables before deploying; do not use the demonstration credentials on a public deployment.
+
+Vercel functions can write only to temporary storage. This app uses `/tmp/classroom_power.db` there so the function can start, but that SQLite database is not durable and can be reset or differ between function instances. For persistent complaints on Vercel, connect a managed database and configure its connection in the app instead of relying on SQLite.
+
 ## Test
 
 Run the workflow tests with:
